@@ -19,11 +19,6 @@
       "command": "cmd",
       "args": ["/c", "npx", "shadcn@latest", "mcp"]
     },
-    "ESLint": {
-      "type": "stdio",
-      "command": "cmd",
-      "args": ["/c", "npx", "@eslint/mcp@latest"]
-    },
     "next-devtools": {
       "type": "stdio",
       "command": "cmd",
