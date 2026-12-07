@@ -1,5 +1,5 @@
-import { Redis } from "@upstash/redis";
-import { env } from "@/env";
+import { Redis } from '@upstash/redis';
+import { env } from '@/env';
 
 const upstashUrl = env.UPSTASH_REDIS_REST_URL;
 const upstashToken = env.UPSTASH_REDIS_REST_TOKEN;

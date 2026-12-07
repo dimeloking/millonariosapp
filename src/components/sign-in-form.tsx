@@ -1,16 +1,23 @@
-"use client";
+'use client';
 
-import type { FormEvent } from "react";
-import { useEffect, useState } from "react";
-import { useAuth, useSignIn } from "@clerk/nextjs";
-import { isClerkAPIResponseError } from "@clerk/nextjs/errors";
-import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, ShieldCheck } from "lucide-react";
-import { useRouter } from "next/navigation";
-
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useAuth, useSignIn } from '@clerk/nextjs';
+import { isClerkAPIResponseError } from '@clerk/nextjs/errors';
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Loader2,
+  Lock,
+  Mail,
+  ShieldCheck,
+} from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import type { FormEvent } from 'react';
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 type ClerkFormError = {
   code?: string;
@@ -18,61 +25,69 @@ type ClerkFormError = {
   message?: string;
 };
 
-type AuthStep = "password" | "verification";
-type VerificationStrategy = "email_code" | "phone_code" | "totp" | "backup_code";
+type AuthStep = 'password' | 'verification';
+type VerificationStrategy =
+  | 'email_code'
+  | 'phone_code'
+  | 'totp'
+  | 'backup_code';
 
 function getSignInErrorMessage(error: ClerkFormError | undefined) {
-  const clerkMessage = `${error?.longMessage ?? ""} ${error?.message ?? ""}`.toLowerCase().trim();
+  const clerkMessage = `${error?.longMessage ?? ''} ${error?.message ?? ''}`
+    .toLowerCase()
+    .trim();
 
   switch (error?.code) {
-    case "form_identifier_not_found":
-      return "No existe un usuario con este correo en Clerk.";
-    case "form_password_incorrect":
-    case "form_password_or_identifier_incorrect":
-      return "Correo o contraseña incorrectos. Revisa la contraseña guardada en Clerk.";
-    case "form_param_format_invalid":
-      return "Revisa el formato del correo electrónico.";
-    case "form_code_incorrect":
-      return "El código no es correcto. Revisa el código enviado por Clerk.";
+    case 'form_identifier_not_found':
+      return 'No existe un usuario con este correo en Clerk.';
+    case 'form_password_incorrect':
+    case 'form_password_or_identifier_incorrect':
+      return 'Correo o contraseña incorrectos. Revisa la contraseña guardada en Clerk.';
+    case 'form_param_format_invalid':
+      return 'Revisa el formato del correo electrónico.';
+    case 'form_code_incorrect':
+      return 'El código no es correcto. Revisa el código enviado por Clerk.';
     default:
       if (
-        clerkMessage.includes("password is incorrect") ||
-        clerkMessage.includes("incorrect password")
+        clerkMessage.includes('password is incorrect') ||
+        clerkMessage.includes('incorrect password')
       ) {
-        return "La contraseña es incorrecta. Revisa la contraseña guardada en Clerk o restablécela.";
+        return 'La contraseña es incorrecta. Revisa la contraseña guardada en Clerk o restablécela.';
       }
 
-      return error?.longMessage ?? error?.message ?? "No se pudo iniciar sesión.";
+      return (
+        error?.longMessage ?? error?.message ?? 'No se pudo iniciar sesión.'
+      );
   }
 }
 
 function getStatusMessage(status: string) {
   switch (status) {
-    case "needs_second_factor":
-      return "Esta cuenta requiere un segundo factor de verificación.";
-    case "needs_client_trust":
-      return "Clerk requiere verificar este dispositivo antes de entrar.";
-    case "needs_new_password":
-      return "Esta cuenta requiere crear una contraseña nueva desde Clerk.";
-    case "needs_first_factor":
-      return "Clerk no aceptó la contraseña para esta cuenta.";
+    case 'needs_second_factor':
+      return 'Esta cuenta requiere un segundo factor de verificación.';
+    case 'needs_client_trust':
+      return 'Clerk requiere verificar este dispositivo antes de entrar.';
+    case 'needs_new_password':
+      return 'Esta cuenta requiere crear una contraseña nueva desde Clerk.';
+    case 'needs_first_factor':
+      return 'Clerk no aceptó la contraseña para esta cuenta.';
     default:
-      return "Tu cuenta requiere un paso adicional de verificación.";
+      return 'Tu cuenta requiere un paso adicional de verificación.';
   }
 }
 
 function getVerificationCopy(strategy: VerificationStrategy | null) {
   switch (strategy) {
-    case "email_code":
-      return "Ingresa el código que Clerk envió al correo de la cuenta.";
-    case "phone_code":
-      return "Ingresa el código que Clerk envió al teléfono de la cuenta.";
-    case "totp":
-      return "Ingresa el código de tu app autenticadora.";
-    case "backup_code":
-      return "Ingresa un código de respaldo de Clerk.";
+    case 'email_code':
+      return 'Ingresa el código que Clerk envió al correo de la cuenta.';
+    case 'phone_code':
+      return 'Ingresa el código que Clerk envió al teléfono de la cuenta.';
+    case 'totp':
+      return 'Ingresa el código de tu app autenticadora.';
+    case 'backup_code':
+      return 'Ingresa un código de respaldo de Clerk.';
     default:
-      return "Ingresa el código de verificación para continuar.";
+      return 'Ingresa el código de verificación para continuar.';
   }
 }
 
@@ -80,21 +95,20 @@ export function SignInForm() {
   const router = useRouter();
   const { isSignedIn } = useAuth();
   const { fetchStatus, signIn } = useSignIn();
-  const [authStep, setAuthStep] = useState<AuthStep>("password");
-  const [verificationStrategy, setVerificationStrategy] = useState<VerificationStrategy | null>(
-    null,
-  );
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [code, setCode] = useState("");
+  const [authStep, setAuthStep] = useState<AuthStep>('password');
+  const [verificationStrategy, setVerificationStrategy] =
+    useState<VerificationStrategy | null>(null);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [code, setCode] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberSession, setRememberSession] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
 
   useEffect(() => {
     if (isSignedIn) {
-      router.replace("/dashboard");
+      router.replace('/dashboard');
     }
   }, [isSignedIn, router]);
 
@@ -103,9 +117,9 @@ export function SignInForm() {
 
     const finalizeResult = await signIn.finalize({
       navigate: ({ decorateUrl }) => {
-        const url = decorateUrl("/dashboard");
+        const url = decorateUrl('/dashboard');
 
-        if (url.startsWith("http")) {
+        if (url.startsWith('http')) {
           window.location.href = url;
         } else {
           router.replace(url);
@@ -125,10 +139,16 @@ export function SignInForm() {
     if (!signIn) return;
 
     const secondFactors = signIn.supportedSecondFactors;
-    const hasEmailCode = secondFactors.some((factor) => factor.strategy === "email_code");
-    const hasPhoneCode = secondFactors.some((factor) => factor.strategy === "phone_code");
-    const hasTotp = secondFactors.some((factor) => factor.strategy === "totp");
-    const hasBackupCode = secondFactors.some((factor) => factor.strategy === "backup_code");
+    const hasEmailCode = secondFactors.some(
+      (factor) => factor.strategy === 'email_code'
+    );
+    const hasPhoneCode = secondFactors.some(
+      (factor) => factor.strategy === 'phone_code'
+    );
+    const hasTotp = secondFactors.some((factor) => factor.strategy === 'totp');
+    const hasBackupCode = secondFactors.some(
+      (factor) => factor.strategy === 'backup_code'
+    );
 
     if (hasEmailCode) {
       const result = await signIn.mfa.sendEmailCode();
@@ -138,9 +158,9 @@ export function SignInForm() {
         return;
       }
 
-      setVerificationStrategy("email_code");
-      setAuthStep("verification");
-      setCode("");
+      setVerificationStrategy('email_code');
+      setAuthStep('verification');
+      setCode('');
       return;
     }
 
@@ -152,27 +172,29 @@ export function SignInForm() {
         return;
       }
 
-      setVerificationStrategy("phone_code");
-      setAuthStep("verification");
-      setCode("");
+      setVerificationStrategy('phone_code');
+      setAuthStep('verification');
+      setCode('');
       return;
     }
 
     if (hasTotp) {
-      setVerificationStrategy("totp");
-      setAuthStep("verification");
-      setCode("");
+      setVerificationStrategy('totp');
+      setAuthStep('verification');
+      setCode('');
       return;
     }
 
     if (hasBackupCode) {
-      setVerificationStrategy("backup_code");
-      setAuthStep("verification");
-      setCode("");
+      setVerificationStrategy('backup_code');
+      setAuthStep('verification');
+      setCode('');
       return;
     }
 
-    setError("Clerk requiere un segundo factor que este formulario no puede verificar todavía.");
+    setError(
+      'Clerk requiere un segundo factor que este formulario no puede verificar todavía.'
+    );
   };
 
   const handlePasswordSubmit = async () => {
@@ -181,16 +203,16 @@ export function SignInForm() {
     const normalizedEmail = email.trim();
 
     if (!normalizedEmail) {
-      setError("Escribe el correo electrónico del usuario creado en Clerk.");
+      setError('Escribe el correo electrónico del usuario creado en Clerk.');
       return;
     }
 
     if (!password) {
-      setError("Escribe la contraseña real del usuario creado en Clerk.");
+      setError('Escribe la contraseña real del usuario creado en Clerk.');
       return;
     }
 
-    setError("");
+    setError('');
 
     try {
       const result = await signIn.password({
@@ -203,12 +225,15 @@ export function SignInForm() {
         return;
       }
 
-      if (signIn.status === "complete") {
+      if (signIn.status === 'complete') {
         await finalizeSignIn();
         return;
       }
 
-      if (signIn.status === "needs_client_trust" || signIn.status === "needs_second_factor") {
+      if (
+        signIn.status === 'needs_client_trust' ||
+        signIn.status === 'needs_second_factor'
+      ) {
         await startVerificationStep();
         return;
       }
@@ -218,7 +243,7 @@ export function SignInForm() {
       if (isClerkAPIResponseError(err)) {
         setError(getSignInErrorMessage(err.errors[0]));
       } else {
-        setError("No se pudo iniciar sesión.");
+        setError('No se pudo iniciar sesión.');
       }
     }
   };
@@ -229,19 +254,19 @@ export function SignInForm() {
     const verificationCode = code.trim();
 
     if (!verificationCode) {
-      setError("Escribe el código de verificación.");
+      setError('Escribe el código de verificación.');
       return;
     }
 
-    setError("");
+    setError('');
 
     try {
       const result =
-        verificationStrategy === "email_code"
+        verificationStrategy === 'email_code'
           ? await signIn.mfa.verifyEmailCode({ code: verificationCode })
-          : verificationStrategy === "phone_code"
+          : verificationStrategy === 'phone_code'
             ? await signIn.mfa.verifyPhoneCode({ code: verificationCode })
-            : verificationStrategy === "totp"
+            : verificationStrategy === 'totp'
               ? await signIn.mfa.verifyTOTP({ code: verificationCode })
               : await signIn.mfa.verifyBackupCode({ code: verificationCode });
 
@@ -250,7 +275,7 @@ export function SignInForm() {
         return;
       }
 
-      if (signIn.status === "complete") {
+      if (signIn.status === 'complete') {
         await finalizeSignIn();
         return;
       }
@@ -260,7 +285,7 @@ export function SignInForm() {
       if (isClerkAPIResponseError(err)) {
         setError(getSignInErrorMessage(err.errors[0]));
       } else {
-        setError("No se pudo verificar el código.");
+        setError('No se pudo verificar el código.');
       }
     }
   };
@@ -270,7 +295,7 @@ export function SignInForm() {
     setIsSubmitting(true);
 
     try {
-      if (authStep === "verification") {
+      if (authStep === 'verification') {
         await handleVerificationSubmit();
       } else {
         await handlePasswordSubmit();
@@ -283,14 +308,14 @@ export function SignInForm() {
   const handleResendCode = async () => {
     if (!signIn || !verificationStrategy) return;
 
-    setError("");
+    setError('');
     setIsSubmitting(true);
 
     try {
       const result =
-        verificationStrategy === "email_code"
+        verificationStrategy === 'email_code'
           ? await signIn.mfa.sendEmailCode()
-          : verificationStrategy === "phone_code"
+          : verificationStrategy === 'phone_code'
             ? await signIn.mfa.sendPhoneCode()
             : null;
 
@@ -301,7 +326,7 @@ export function SignInForm() {
       if (isClerkAPIResponseError(err)) {
         setError(getSignInErrorMessage(err.errors[0]));
       } else {
-        setError("No se pudo reenviar el código.");
+        setError('No se pudo reenviar el código.');
       }
     } finally {
       setIsSubmitting(false);
@@ -309,24 +334,24 @@ export function SignInForm() {
   };
 
   const resetPasswordStep = () => {
-    setAuthStep("password");
+    setAuthStep('password');
     setVerificationStrategy(null);
-    setCode("");
-    setError("");
+    setCode('');
+    setError('');
   };
 
-  const isBusy = fetchStatus === "fetching" || isSubmitting;
+  const isBusy = fetchStatus === 'fetching' || isSubmitting;
 
   return (
     <form className="login-form" noValidate onSubmit={handleSubmit}>
       <h2>Bienvenida de nuevo</h2>
       <p className="sub">
-        {authStep === "verification"
+        {authStep === 'verification'
           ? getVerificationCopy(verificationStrategy)
-          : "Ingresa con tu correo y contraseña para continuar."}
+          : 'Ingresa con tu correo y contraseña para continuar.'}
       </p>
 
-      {authStep === "password" ? (
+      {authStep === 'password' ? (
         <>
           <div className="field">
             <Label htmlFor="email">Correo electrónico</Label>
@@ -349,7 +374,7 @@ export function SignInForm() {
               <Lock size={15} aria-hidden="true" />
               <Input
                 id="password"
-                type={showPassword ? "text" : "password"}
+                type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
@@ -360,7 +385,9 @@ export function SignInForm() {
                 size="icon"
                 className="login-eye"
                 type="button"
-                aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                aria-label={
+                  showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
+                }
                 onClick={() => setShowPassword((value) => !value)}
               >
                 {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -374,7 +401,9 @@ export function SignInForm() {
                 id="remember-session"
                 className="login-checkbox"
                 checked={rememberSession}
-                onCheckedChange={(checked) => setRememberSession(checked === true)}
+                onCheckedChange={(checked) =>
+                  setRememberSession(checked === true)
+                }
               />
               Mantener sesión
             </Label>
@@ -402,10 +431,15 @@ export function SignInForm() {
           </div>
 
           <div className="login-options">
-            <button className="login-forgot" type="button" onClick={resetPasswordStep}>
+            <button
+              className="login-forgot"
+              type="button"
+              onClick={resetPasswordStep}
+            >
               Cambiar correo
             </button>
-            {(verificationStrategy === "email_code" || verificationStrategy === "phone_code") && (
+            {(verificationStrategy === 'email_code' ||
+              verificationStrategy === 'phone_code') && (
               <button
                 className="login-forgot"
                 type="button"
@@ -425,19 +459,26 @@ export function SignInForm() {
         </p>
       )}
 
-      <Button className="login-submit" type="submit" disabled={!signIn || isBusy}>
+      <Button
+        className="login-submit"
+        type="submit"
+        disabled={!signIn || isBusy}
+      >
         {isSubmitting ? (
           <>
             Validando <Loader2 size={14} className="login-spin" />
           </>
         ) : (
           <>
-            {authStep === "verification" ? "Verificar" : "Entrar"} <ArrowRight size={14} />
+            {authStep === 'verification' ? 'Verificar' : 'Entrar'}{' '}
+            <ArrowRight size={14} />
           </>
         )}
       </Button>
 
-      <div className="login-meta">Protegido con cifrado de extremo a extremo · v1.0</div>
+      <div className="login-meta">
+        Protegido con cifrado de extremo a extremo · v1.0
+      </div>
     </form>
   );
 }

@@ -1,10 +1,10 @@
 'use client';
 
-import type React from 'react';
 import { UserButton, useUser } from '@clerk/nextjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type React from 'react';
 import type { DashboardSummary } from '@/lib/balance-data';
 import { fmtCOP, fmtUSD } from '@/lib/formatters';
 import type { TrmData } from '@/lib/trm-data';

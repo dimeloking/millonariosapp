@@ -1,9 +1,8 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import { TrendingUp } from "lucide-react";
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
-
+import { TrendingUp } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 import {
   Card,
   CardContent,
@@ -11,14 +10,14 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@/components/ui/chart";
-import { fmtCOP } from "@/lib/formatters";
+} from '@/components/ui/chart';
+import { fmtCOP } from '@/lib/formatters';
 
 export type MonthlySalesPoint = {
   month: string;
@@ -27,8 +26,8 @@ export type MonthlySalesPoint = {
 
 const chartConfig = {
   ventas: {
-    color: "#d4a574",
-    label: "Ventas",
+    color: '#d4a574',
+    label: 'Ventas',
   },
 } satisfies ChartConfig;
 
@@ -45,18 +44,18 @@ function getTrend(data: MonthlySalesPoint[]) {
 }
 
 export function MonthlySalesChart({ data }: { data: MonthlySalesPoint[] }) {
-  const [selectedMonth, setSelectedMonth] = useState("all");
+  const [selectedMonth, setSelectedMonth] = useState('all');
   const monthOptions = useMemo(
     () => data.filter((item) => item.ventas > 0).map((item) => item.month),
     [data]
   );
   const filteredData =
-    selectedMonth === "all"
+    selectedMonth === 'all'
       ? data
       : data.filter((item) => item.month === selectedMonth);
   const trend = getTrend(filteredData);
   const total = filteredData.reduce((sum, item) => sum + item.ventas, 0);
-  const showDots = selectedMonth !== "all";
+  const showDots = selectedMonth !== 'all';
 
   return (
     <Card className="dashboard-chart-card">
@@ -134,8 +133,8 @@ export function MonthlySalesChart({ data }: { data: MonthlySalesPoint[] }) {
       <CardFooter className="dashboard-chart-footer">
         <div className="flex gap-2 leading-none font-medium">
           {trend === null
-            ? "Aun no hay suficientes meses para comparar"
-            : `Variación mensual ${trend >= 0 ? "+" : ""}${trend.toFixed(1)}%`}
+            ? 'Aun no hay suficientes meses para comparar'
+            : `Variación mensual ${trend >= 0 ? '+' : ''}${trend.toFixed(1)}%`}
           {trend !== null ? <TrendingUp data-icon="inline-end" /> : null}
         </div>
         <div className="leading-none text-muted-foreground">

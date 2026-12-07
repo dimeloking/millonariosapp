@@ -1,10 +1,14 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import { Bell } from "lucide-react";
-import type { PendienteRecord } from "@/lib/movements-data";
+import { Bell } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import type { PendienteRecord } from '@/lib/movements-data';
 
-export function PendientesBell({ pendientes }: { pendientes: PendienteRecord[] }) {
+export function PendientesBell({
+  pendientes,
+}: {
+  pendientes: PendienteRecord[];
+}) {
   const [open, setOpen] = useState(false);
   const active = useMemo(
     () => pendientes.filter((item) => !item.completado),
@@ -24,18 +28,18 @@ export function PendientesBell({ pendientes }: { pendientes: PendienteRecord[] }
           <span
             className="mono"
             style={{
-              alignItems: "center",
-              background: "#e07575",
+              alignItems: 'center',
+              background: '#e07575',
               borderRadius: 999,
-              color: "#0a0b0d",
-              display: "flex",
+              color: '#0a0b0d',
+              display: 'flex',
               fontSize: 10,
               fontWeight: 700,
               height: 18,
-              justifyContent: "center",
+              justifyContent: 'center',
               minWidth: 18,
-              padding: "0 5px",
-              position: "absolute",
+              padding: '0 5px',
+              position: 'absolute',
               right: 0,
               top: 0,
             }}
@@ -51,7 +55,7 @@ export function PendientesBell({ pendientes }: { pendientes: PendienteRecord[] }
           style={{
             marginTop: 8,
             padding: 0,
-            position: "absolute",
+            position: 'absolute',
             right: 0,
             width: 340,
           }}
@@ -62,9 +66,9 @@ export function PendientesBell({ pendientes }: { pendientes: PendienteRecord[] }
               <div className="panel-sub">{active.length} por completar</div>
             </div>
           </div>
-          <div style={{ maxHeight: 320, overflowY: "auto", padding: 10 }}>
+          <div style={{ maxHeight: 320, overflowY: 'auto', padding: 10 }}>
             {active.length === 0 ? (
-              <div style={{ color: "#858a93", fontSize: 13, padding: 12 }}>
+              <div style={{ color: '#858a93', fontSize: 13, padding: 12 }}>
                 Sin pendientes abiertos.
               </div>
             ) : (
@@ -72,12 +76,15 @@ export function PendientesBell({ pendientes }: { pendientes: PendienteRecord[] }
                 <div
                   key={String(item.id)}
                   style={{
-                    borderBottom: "1px solid #22262d",
-                    color: "#e07575",
-                    padding: "10px 6px",
+                    borderBottom: '1px solid #22262d',
+                    color: '#e07575',
+                    padding: '10px 6px',
                   }}
                 >
-                  <div className="mono" style={{ color: "#858a93", fontSize: 10 }}>
+                  <div
+                    className="mono"
+                    style={{ color: '#858a93', fontSize: 10 }}
+                  >
                     {item.fecha}
                   </div>
                   <div style={{ fontSize: 13, marginTop: 3 }}>{item.texto}</div>

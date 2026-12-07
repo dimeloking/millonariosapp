@@ -1,8 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { Trash2 } from 'lucide-react';
+import { useMemo, useState } from 'react';
 import {
   createSalidaExternaAction,
   deleteSalidaExternaAction,

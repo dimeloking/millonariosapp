@@ -1,7 +1,7 @@
-import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
 
-const isPublicRoute = createRouteMatcher(["/sign-in(.*)"]);
+const isPublicRoute = createRouteMatcher(['/sign-in(.*)']);
 
 export default clerkMiddleware(async (auth, req) => {
   const { userId } = await auth();
@@ -9,8 +9,8 @@ export default clerkMiddleware(async (auth, req) => {
 
   if (isPublicRoute(req)) {
     if (userId) {
-      url.pathname = "/dashboard";
-      url.search = "";
+      url.pathname = '/dashboard';
+      url.search = '';
       return NextResponse.redirect(url);
     }
 
@@ -18,12 +18,12 @@ export default clerkMiddleware(async (auth, req) => {
   }
 
   await auth.protect({
-    unauthenticatedUrl: new URL("/sign-in", req.url).toString(),
+    unauthenticatedUrl: new URL('/sign-in', req.url).toString(),
   });
 
-  if (url.pathname === "/") {
-    url.pathname = "/dashboard";
-    url.search = "";
+  if (url.pathname === '/') {
+    url.pathname = '/dashboard';
+    url.search = '';
     return NextResponse.redirect(url);
   }
 
@@ -32,7 +32,7 @@ export default clerkMiddleware(async (auth, req) => {
 
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
-    "/(api|trpc)(.*)",
+    '/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)',
+    '/(api|trpc)(.*)',
   ],
 };

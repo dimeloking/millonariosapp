@@ -1,8 +1,8 @@
-import { connection } from "next/server";
-import { Suspense } from "react";
-import { EntradasPageClient } from "@/components/entradas-page-client";
-import { PageTopbarFallback } from "@/components/page-topbar-fallback";
-import { getEntradasData } from "@/lib/movements-data";
+import { connection } from 'next/server';
+import { Suspense } from 'react';
+import { EntradasPageClient } from '@/components/entradas-page-client';
+import { PageTopbarFallback } from '@/components/page-topbar-fallback';
+import { getEntradasData } from '@/lib/movements-data';
 
 // Shared business ledger read straight from the database on every request.
 async function EntradasContent() {

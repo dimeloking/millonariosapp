@@ -1,8 +1,8 @@
 'use client';
 
-import { Fragment, useMemo, useState } from 'react';
 import { useUser } from '@clerk/nextjs';
 import { Trash2 } from 'lucide-react';
+import { Fragment, useMemo, useState } from 'react';
 import {
   createPendienteAction,
   deletePendienteAction,

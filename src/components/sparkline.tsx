@@ -5,7 +5,12 @@ interface SparklineProps {
   color?: string;
 }
 
-export function Sparkline({ data, width = 80, height = 28, color = "#d4a574" }: SparklineProps) {
+export function Sparkline({
+  data,
+  width = 80,
+  height = 28,
+  color = '#d4a574',
+}: SparklineProps) {
   if (!data.length) return null;
   const min = Math.min(...data);
   const max = Math.max(...data);
@@ -18,7 +23,7 @@ export function Sparkline({ data, width = 80, height = 28, color = "#d4a574" }: 
       const y = height - ((v - min) / range) * height;
       return `${x},${y}`;
     })
-    .join(" ");
+    .join(' ');
 
   return (
     <svg

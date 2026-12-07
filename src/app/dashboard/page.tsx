@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Suspense } from "react";
 import {
   ArrowRight,
   BanknoteArrowDown,
@@ -10,81 +8,82 @@ import {
   PlaneTakeoff,
   Send,
   WalletCards,
-} from "lucide-react";
-
+} from 'lucide-react';
+import Link from 'next/link';
+import { Suspense } from 'react';
 import {
   MonthlySalesChart,
   type MonthlySalesPoint,
-} from "@/components/monthly-sales-chart";
-import { PageTopbarFallback } from "@/components/page-topbar-fallback";
-import { TopbarActions } from "@/components/topbar-actions";
-import { getDashboardSummary } from "@/lib/balance-data";
-import { fmtUSD } from "@/lib/formatters";
-import { getEnviosData } from "@/lib/movements-data";
+} from '@/components/monthly-sales-chart';
+import { PageTopbarFallback } from '@/components/page-topbar-fallback';
+import { TopbarActions } from '@/components/topbar-actions';
+import { getDashboardSummary } from '@/lib/balance-data';
+import { fmtUSD } from '@/lib/formatters';
+import { getEnviosData } from '@/lib/movements-data';
 
 const MONTH_LABELS = [
-  "Enero",
-  "Febrero",
-  "Marzo",
-  "Abril",
-  "Mayo",
-  "Junio",
-  "Julio",
-  "Agosto",
-  "Septiembre",
-  "Octubre",
-  "Noviembre",
-  "Diciembre",
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
 ];
 
 const QUICK_LINKS = [
   {
-    description: "Vista general del negocio",
-    href: "/dashboard",
+    description: 'Vista general del negocio',
+    href: '/dashboard',
     icon: LayoutDashboard,
-    label: "Dashboard",
+    label: 'Dashboard',
   },
   {
-    description: "Registrar y revisar remesas",
-    href: "/dashboard/envios",
+    description: 'Registrar y revisar remesas',
+    href: '/dashboard/envios',
     icon: Send,
-    label: "Envíos",
+    label: 'Envíos',
   },
   {
-    description: "Capital recibido en Colombia",
-    href: "/dashboard/entradas",
+    description: 'Capital recibido en Colombia',
+    href: '/dashboard/entradas',
     icon: BanknoteArrowDown,
-    label: "Entradas",
+    label: 'Entradas',
   },
   {
-    description: "Gastos y pagos del negocio",
-    href: "/dashboard/salidas",
+    description: 'Gastos y pagos del negocio',
+    href: '/dashboard/salidas',
     icon: PlaneTakeoff,
-    label: "Salidas",
+    label: 'Salidas',
   },
   {
-    description: "Devoluciones desde Aruba",
-    href: "/dashboard/salidas-ext",
+    description: 'Devoluciones desde Aruba',
+    href: '/dashboard/salidas-ext',
     icon: WalletCards,
-    label: "Salidas ext.",
+    label: 'Salidas ext.',
   },
   {
-    description: "Tareas abiertas del día",
-    href: "/dashboard/pendientes",
+    description: 'Tareas abiertas del día',
+    href: '/dashboard/pendientes',
     icon: BellRing,
-    label: "Pendientes",
+    label: 'Pendientes',
   },
   {
-    description: "Control del impuesto bancario",
-    href: "/dashboard/creditos",
+    description: 'Control del impuesto bancario',
+    href: '/dashboard/creditos',
     icon: CreditCard,
-    label: "4×1000",
+    label: '4×1000',
   },
   {
-    description: "Saldo Colombia y Aruba",
-    href: "/dashboard/balance",
+    description: 'Saldo Colombia y Aruba',
+    href: '/dashboard/balance',
     icon: Calculator,
-    label: "Balance",
+    label: 'Balance',
   },
 ];
 
@@ -92,10 +91,10 @@ function buildMonthlySales(envios: Awaited<ReturnType<typeof getEnviosData>>) {
   const byMonth = new Map<string, number>();
 
   for (const envio of envios) {
-    const [year, month] = envio.fecha.split("-").map(Number);
+    const [year, month] = envio.fecha.split('-').map(Number);
     if (!year || !month) continue;
 
-    const key = `${year}-${String(month).padStart(2, "0")}`;
+    const key = `${year}-${String(month).padStart(2, '0')}`;
     byMonth.set(key, (byMonth.get(key) ?? 0) + envio.pesos);
   }
 
@@ -114,7 +113,7 @@ function buildMonthlySales(envios: Awaited<ReturnType<typeof getEnviosData>>) {
   }
 
   return recent.map(([key, ventas]) => {
-    const [, month] = key.split("-").map(Number);
+    const [, month] = key.split('-').map(Number);
     return {
       month: MONTH_LABELS[(month ?? 1) - 1],
       ventas,
@@ -142,20 +141,26 @@ async function DashboardContent() {
 
       <div
         className="content"
-        style={{ flex: 1, overflowY: "auto", padding: "28px 32px" }}
+        style={{ flex: 1, overflowY: 'auto', padding: '28px 32px' }}
       >
         <div className="dashboard-shortcuts">
           {QUICK_LINKS.map((item) => {
             const Icon = item.icon;
 
             return (
-              <Link className="dashboard-shortcut" href={item.href} key={item.href}>
+              <Link
+                className="dashboard-shortcut"
+                href={item.href}
+                key={item.href}
+              >
                 <div className="dashboard-shortcut-icon">
                   <Icon size={22} />
                 </div>
                 <div>
                   <div className="dashboard-shortcut-title">{item.label}</div>
-                  <div className="dashboard-shortcut-sub">{item.description}</div>
+                  <div className="dashboard-shortcut-sub">
+                    {item.description}
+                  </div>
                 </div>
                 <div className="dashboard-shortcut-footer">
                   <span />
@@ -169,7 +174,9 @@ async function DashboardContent() {
         <div className="dashboard-chart-shell">
           <div className="dashboard-chart-summary">
             <div>
-              <div className="mono dashboard-chart-kicker">Ventas mensuales</div>
+              <div className="mono dashboard-chart-kicker">
+                Ventas mensuales
+              </div>
               <h2>Cuánto se vendió por mes</h2>
             </div>
             <div className="dashboard-chart-total">

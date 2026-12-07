@@ -1,5 +1,5 @@
-import "./src/env";
-import type { NextConfig } from "next";
+import './src/env';
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   // Env validation runs here during `next dev` and `next build`.
@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     turbopackRustReactCompiler: true,
     turbopackGc: true,
     turbopackLazyDynamicImports: true,
-    agentUpgrade: "latest",
+    agentUpgrade: 'latest',
   },
 };
 

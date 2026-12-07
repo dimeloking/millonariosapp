@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { count, eq } from 'drizzle-orm';
+import { BALANCE, ENTRADAS, ENVIOS, SALIDAS } from '../lib/data';
 import { db } from './index';
 import {
   balanceCapitales,
@@ -8,7 +9,6 @@ import {
   periodos,
   salidas,
 } from './schema';
-import { BALANCE, ENTRADAS, ENVIOS, SALIDAS } from '../lib/data';
 
 async function main() {
   const [{ value: enviosCount }] = await db
