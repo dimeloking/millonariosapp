@@ -16,11 +16,15 @@ Internal ledger for a currency-exchange / remittance operation in COP pesos, USD
 
 ## Commands
 
-- `npm run dev` / `build` / `start`; `lint` (ESLint 10), `lint:fix`, `typecheck` (`tsc --noEmit`), `format` (`prettier --write .`).
-- Check gate: `npm run lint` + `npm run typecheck` (there is no `check` script; `next lint` no longer exists). `typescript` stays at `^6` because typescript-eslint peers `<6.1.0`. Husky/lint-staged are installed but no `.husky/` hooks exist, so nothing runs on commit.
+- `npm run dev` / `build` / `start`.
+- `npm run check` is the check gate: `npm run lint && npm run typecheck` (`ultracite check --type-aware`, then `tsc --noEmit`). `lint:fix` (`ultracite fix --type-aware`), `fix`, and `format` / `format:write` / `format:check` (oxfmt) also exist. `next lint` no longer exists.
+  - Lint and format run on Ultracite with oxlint + oxfmt, configured like ixartz/Next-js-Boilerplate: `oxlint.config.mts` extends `ultracite/oxlint/core`, `react` and `next` with type-aware rules on (`oxlint-tsgolint`); `oxfmt.config.mts` extends `ultracite/oxfmt` (single quotes, sorted imports and Tailwind classes against `src/app/globals.css`). There is no ESLint or Prettier.
+  - Rules under "Progressive migration" in `oxlint.config.mts` are legacy debt turned off on purpose: turn them back on one at a time with `npm run lint:fix` plus manual fixes. Never silence a rule inline.
+  - The one-shot format commit is listed in `.git-blame-ignore-revs`.
+  - `typescript` stays at `^6` for now: the typescript-eslint peer limit that pinned it is gone, and moving to TS 7 is a pending follow-up.
+  - Husky and lint-staged are installed, but there are no `.husky/` hooks and no lint-staged config, so nothing runs on commit or push.
 - There are no test scripts and no test files.
 - `db:generate`, `db:migrate`, `db:push`, `db:studio` (Drizzle Kit) need explicit user approval. Migrations live in `drizzle/` and are versioned; never gitignore them. `src/db/seed.ts` seeds from the static March sample in `src/lib/data.ts`, and no npm script runs it.
-- `format:check` / `format:write` only glob `ts, js, jsx, mdx` (not `tsx`).
 
 ## Architecture
 
@@ -39,5 +43,5 @@ Internal ledger for a currency-exchange / remittance operation in COP pesos, USD
 - Database safety: no destructive operations, `db:push`, or edits to Neon data without an explicit request. Schema is `src/db/schema.ts`; `salidas_externas` references `envios` and `entradas` by FK (no cascade).
 - Money is integer COP (`pesos`, `total`, `valor`); dollars, florins and exchange rates are `real`. Currency is a `moneda` text (`COP` | `USD`); `salidas.categoria` is one of Pagos, Créditos, Viajes, Impuestos, Otros.
 - `/sign-in/[[...sign-in]]` renders a `<Suspense>`-wrapped `UrlDataMarker` (client `usePathname`); without it the fallback-shell prerender of that catch-all route fails with `blocking-prerender-metadata-runtime`.
-- Lint config is `eslint.config.mjs` (React rules are disabled on purpose for ESLint 10 compatibility; it also ignores `.agents/**` and `drizzle/**`). Engines: Node 24.x, npm 11.x.
+- Lint config is `oxlint.config.mts` and format config is `oxfmt.config.mts`; both ignore the agent folders (`.agents/`, `.claude/`, `.continue/`, `.atl/`), `docs/AppWeb-React/**` and `drizzle/**`. Engines: Node 24.x, npm 11.x.
 - Extra high-risk area: storage (S3, Upstash).
