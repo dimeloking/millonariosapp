@@ -11,6 +11,7 @@ import {
   Mail,
   ShieldCheck,
 } from 'lucide-react';
+import type { Route } from 'next';
 import { useRouter } from 'next/navigation';
 import type { FormEvent } from 'react';
 import { useEffect, useState } from 'react';
@@ -122,7 +123,7 @@ export function SignInForm() {
         if (url.startsWith('http')) {
           window.location.href = url;
         } else {
-          router.replace(url);
+          router.replace(url as Route);
         }
       },
     });

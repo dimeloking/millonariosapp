@@ -1,6 +1,7 @@
 'use client';
 
 import { UserButton, useUser } from '@clerk/nextjs';
+import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -10,7 +11,7 @@ import { fmtCOP, fmtUSD } from '@/lib/formatters';
 import type { TrmData } from '@/lib/trm-data';
 
 type NavItem = {
-  href: string;
+  href: Route;
   icon: React.ReactNode;
   label: string;
 };

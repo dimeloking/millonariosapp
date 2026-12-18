@@ -85,7 +85,7 @@ const QUICK_LINKS = [
     icon: Calculator,
     label: 'Balance',
   },
-];
+] as const;
 
 function buildMonthlySales(envios: Awaited<ReturnType<typeof getEnviosData>>) {
   const byMonth = new Map<string, number>();

@@ -32,7 +32,7 @@
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.84.0",
-    "next": "16.4.6",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "recharts": "^3.11.3",
@@ -54,7 +54,7 @@
     "oxlint-tsgolint": "^7.0.2009",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^6",
+    "typescript": "7.0.2",
     "ultracite": "^8.3.2"
   },
   "overrides": {

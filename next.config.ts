@@ -10,9 +10,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     turbopackRustReactCompiler: true,
-    turbopackGc: true,
     turbopackLazyDynamicImports: true,
-    agentUpgrade: 'latest',
+    agentUpgrade: false, // 16.5+ writes an AGENTS.md block when enabled; security alerts come from the SessionStart hook
   },
 };
 
